@@ -22,6 +22,8 @@ public class Player : MonoBehaviour
 
     public bool screenWrapping = true;
     private Bounds screenBounds;
+    
+    public AudioManager audioManager;
 
     private void Awake()
     {
@@ -80,8 +82,10 @@ public class Player : MonoBehaviour
 
     private void Shoot()
     {
+        AudioManager.Instance.PlaySound(AudioManager.Instance.shootClip);
         Bullet bullet = Instantiate(bulletPrefab, transform.position, transform.rotation);
         bullet.Shoot(transform.up);
+        
     }
 
 

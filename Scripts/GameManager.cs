@@ -4,6 +4,8 @@ using TMPro;
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
+    
+    public AudioManager audioManager;
 
     public Player player;
     public ParticleSystem explosionEffect;
@@ -42,8 +44,11 @@ public class GameManager : MonoBehaviour
 
     public void AsteroidDestroyed(Asteroid asteroid)
     {
+        AudioManager.Instance.PlaySound(AudioManager.Instance.explosionClip);
         explosionEffect.transform.position = asteroid.transform.position;
         explosionEffect.Play();
+
+        
 
         if (asteroid.size < 0.7f)
             SetScore(score + 100);
