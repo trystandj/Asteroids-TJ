@@ -45,6 +45,7 @@ public class GameManager : MonoBehaviour
     public void AsteroidDestroyed(Asteroid asteroid)
     {
         AudioManager.Instance.PlaySound(AudioManager.Instance.explosionClip);
+        
         explosionEffect.transform.position = asteroid.transform.position;
         explosionEffect.Play();
 
